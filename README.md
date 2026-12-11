@@ -3,6 +3,11 @@ Gold Data & Reproducible Fine-Tuning Framework | Long Ngo | CVNSS4.0
 
 Trạng thái: reference implementation, chưa chứng nhận production. Không kèm dữ liệu Gold thực tế hoặc trọng số Teacher/Student. Không xem dữ liệu do LLM sinh là Gold trước khi được duyệt.
 
+## Đề xuất nghiên cứu và quy trình chuẩn hóa
+- [Trang nghiên cứu v1.0 (HTML)](index.html) — đề cương khoa học, IR CVNSS4.0, SOP-PEFT-09, thiết kế đối chứng, KPI và checklist bằng chứng.
+- [NLP2026 — Bài tổng thuật và registry](https://github.com/xulytiengviet/NLP2026) · [CVNSS4.0 — Linguistic IR](https://github.com/xulytiengviet/CVNSS4.0).
+- GitHub Pages: Settings → Pages → Deploy from a branch → main / (root). Trang là đề xuất nghiên cứu, không báo cáo kết quả huấn luyện chưa đo.
+
 ## Quick start (Linux reference; Windows dùng WSL2)
 1. Đọc docs/SOP.md và docs/KPI.md. Chọn tác vụ QA hẹp, khóa test trước.
 2. Node 22.16.0, Python 3.11.11 (profile đề xuất). Converter vendored giữ nguyên byte. Chạy:
