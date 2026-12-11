@@ -1,0 +1,16 @@
+{
+  "seed": 20261211,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "learning_rate": 0.0002,
+  "full_learning_rate": 0.00002,
+  "epochs": 3,
+  "max_seq_length": 512,
+  "max_new_tokens": 64,
+  "gradient_clip": 1
+}

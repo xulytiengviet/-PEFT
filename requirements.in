@@ -1,0 +1,8 @@
+# Direct dependency candidates; generate and verify a full hashed lock for target platform.
+torch==2.5.1
+transformers==4.48.3
+peft==0.14.0
+accelerate==1.3.0
+safetensors==0.5.2
+numpy==1.26.4
+# GPU-only QLoRA/QDoRA optional: bitsandbytes==0.45.2

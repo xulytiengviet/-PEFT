@@ -1,0 +1,11 @@
+const test=require('node:test'), assert=require('node:assert/strict');
+const {compile,convert}=require('../src/gold.cjs');
+const item={id:'1',group:'g1',split:'train',instruction:'Ai yêu tiếng Việt?',context:'Tôi yêu tiếng Việt.',output:'Tôi',source:'fixture',source_revision:'1',license:'fixture',rights_review:'approved',teacher_model:'fixture',teacher_revision:'a'.repeat(40),teacher_response_sha256:'b'.repeat(64),reviewer:'fixture',review_status:'approved',pii_review:'passed',paraphrase:false,variant:true};
+test('roundtrip',()=>assert.equal(convert('Tôi yêu tiếng Việt.').cvss,'Toiy iwy tizb Vidf.'));
+test('ambiguous refused',()=>assert.throws(()=>convert('iên')));
+test('approved fixture only',()=>assert.equal(compile([item],{strict:false}).train.length,1));
+test('reject unreviewed',()=>assert.throws(()=>compile([{...item,review_status:'pending'}])));
+test('reject split leakage',()=>assert.throws(()=>compile([item,{...item,id:'2',split:'test'}],{strict:false})));
+test('reject unsupported answer',()=>assert.throws(()=>compile([{...item,output:'Bạn'}],{strict:false})));
+test('reject missing holdout',()=>assert.throws(()=>compile([item])));
+test('deterministic order',()=>{const b={...item,id:'2',instruction:'Ai nói?',group:'g2',source:'fixture2'};assert.deepEqual(compile([item,b],{strict:false}),compile([b,item],{strict:false}));});

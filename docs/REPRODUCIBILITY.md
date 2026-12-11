@@ -1,0 +1,6 @@
+# Reproducibility contract
+R0 bitwise data: freeze raw JSONL, source snapshots, teacher response bytes, converter SHA-256, split manifest, code commit. Node version locked. Run Gold builder twice and compare all file hashes. No mutable upstream or live Teacher calls.
+R1 bitwise weights: same device model, driver, CUDA, BLAS, OS/container digest, Python, complete wheelhouse hashes, ordered examples, seed, single thread, deterministic algorithms error on unsupported ops, no TF32, greedy decode. Two fresh runs by independent operators. Compare inventory including weights, metrics and predictions. Environment evidence also compared. Never claim cross-platform bitwise equality.
+R2 portability: report separate tolerances approved before evaluation, never label as 100% bitwise.
+Reference config intentionally fixes 512 maximum and rejects overlength; measure p95 first, then version config before final training. No silent truncation. CPU baseline reference uses FP32; GPU 8–12 GB QLoRA / 16 GB LoRA are planning estimates only; actual VRAM benchmark required.
+Supply-chain: download model with pinned revision, review licenses, use safetensors, trust_remote_code=False; freeze full dependencies with hashes, build offline, lock image by digest. requirements.in is not a complete lock. No secrets in repo. SHA proves byte integrity not factual quality or legal rights.

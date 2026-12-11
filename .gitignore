@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+gold*/
+run*/
+reviewed.jsonl
+model-lock.json
+*.safetensors
+*.bin
+*.log
+.env
