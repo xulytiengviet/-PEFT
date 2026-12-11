@@ -5,6 +5,7 @@ permissions:
 jobs:
   gold:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
@@ -15,6 +16,6 @@ jobs:
           node-version: '22.16.0'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11.11'
+          python-version: '3.11'
       - run: node --test tests/gold.test.cjs
       - run: python -m compileall -q src
